@@ -94,46 +94,52 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  const setError = (input, message) => {
+    formFeedback.textContent = message;
+    formFeedback.classList.add('error');
+    input?.setAttribute('aria-invalid', 'true');
+    input?.setAttribute('aria-describedby', 'formFeedback');
+    input?.focus();
+  };
+
+  contactForm.querySelectorAll('input, select, textarea').forEach((input) => {
+    input.addEventListener('input', () => {
+      if (input.getAttribute('aria-invalid') === 'true') {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+        formFeedback.textContent = '';
+        formFeedback.className = 'form-feedback';
+      }
+    });
+  });
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
-
     const formData = new FormData(contactForm);
-    const name = String(formData.get('name') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const service = String(formData.get('service') || '').trim();
-    const message = String(formData.get('message') || '').trim();
+    const fields = { name: '#name', email: '#email', service: '#service', message: '#message' };
+    const getEl = (id) => contactForm.querySelector(id);
 
     formFeedback.className = 'form-feedback';
-    if (formSecondaryCta) {
-      formSecondaryCta.hidden = true;
-      formSecondaryCta.textContent = '';
-    }
+    formFeedback.textContent = '';
+    Object.values(fields).forEach(id => {
+      getEl(id).removeAttribute('aria-invalid');
+      getEl(id).removeAttribute('aria-describedby');
+    });
 
-    if (name.length < 2) {
-      formFeedback.textContent = 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.';
-      formFeedback.classList.add('error');
-      return;
-    }
+    if (formSecondaryCta) { formSecondaryCta.hidden = true; formSecondaryCta.textContent = ''; }
 
-    if (!email.includes('@') || !email.includes('.')) {
-      formFeedback.textContent = 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.';
-      formFeedback.classList.add('error');
-      return;
-    }
+    const name = String(formData.get('name') || '').trim();
+    if (name.length < 2) return setError(getEl(fields.name), 'حقل الاسم: اكتب اسمك الحقيقي (حرفين على الأقل).');
 
-    if (!service) {
-      formFeedback.textContent = 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.';
-      formFeedback.classList.add('error');
-      return;
-    }
+    const email = String(formData.get('email') || '').trim();
+    if (!email.includes('@') || !email.includes('.')) return setError(getEl(fields.email), 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا.');
 
-    if (message.length < 15) {
-      formFeedback.textContent = 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.';
-      formFeedback.classList.add('error');
-      return;
-    }
+    if (!formData.get('service')) return setError(getEl(fields.service), 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياجك.');
 
-    formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
+    const msg = String(formData.get('message') || '').trim();
+    if (msg.length < 15) return setError(getEl(fields.message), 'حقل نبذة المشروع: أضف تفاصيل أكثر (15 حرفًا على الأقل).');
+
+    formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح.`;
     formFeedback.classList.add('success');
     if (formSecondaryCta) {
       formSecondaryCta.innerHTML = 'خطوة إضافية سريعة: تابعنا على المنصات أو أرسل ملفاتك المرجعية إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
