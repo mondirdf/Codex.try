@@ -14,8 +14,15 @@ const revealItems = document.querySelectorAll('.reveal');
 
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
+    const isMobile = window.innerWidth <= 900;
     navLinks.classList.toggle('open', isOpen);
-    navLinks.setAttribute('aria-hidden', String(!isOpen));
+
+    if (isMobile) {
+      navLinks.setAttribute('aria-hidden', String(!isOpen));
+    } else {
+      navLinks.removeAttribute('aria-hidden');
+    }
+
     navBackdrop?.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('nav-open', isOpen);
@@ -42,6 +49,10 @@ if (navToggle && navLinks) {
   window.addEventListener('resize', () => {
     if (window.innerWidth > 900) {
       closeNavMenu();
+    } else {
+      // Ensure aria-hidden is correctly set when resizing down to mobile
+      const isOpen = navLinks.classList.contains('open');
+      navLinks.setAttribute('aria-hidden', String(!isOpen));
     }
   });
 
