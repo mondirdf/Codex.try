@@ -24,7 +24,9 @@ if (navToggle && navLinks) {
 
   const closeNavMenu = () => setMenuState(false);
 
-  setMenuState(false);
+  if (window.innerWidth <= 900) {
+    setMenuState(false);
+  }
 
   navToggle.addEventListener('click', () => {
     const isOpen = !navLinks.classList.contains('open');
@@ -42,6 +44,7 @@ if (navToggle && navLinks) {
   window.addEventListener('resize', () => {
     if (window.innerWidth > 900) {
       closeNavMenu();
+      navLinks.removeAttribute('aria-hidden');
     }
   });
 
@@ -94,8 +97,34 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  const setError = (input, message) => {
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', 'formFeedback');
+    formFeedback.textContent = message;
+    formFeedback.className = 'form-feedback error';
+    input.focus();
+  };
+
+  const clearErrors = () => {
+    contactForm.querySelectorAll('[aria-invalid]').forEach((input) => {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    });
+    formFeedback.textContent = '';
+    formFeedback.className = 'form-feedback';
+  };
+
+  contactForm.addEventListener('input', (e) => {
+    if (e.target.getAttribute('aria-invalid') === 'true') {
+      e.target.removeAttribute('aria-invalid');
+      e.target.removeAttribute('aria-describedby');
+      formFeedback.textContent = '';
+    }
+  });
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
+    clearErrors();
 
     const formData = new FormData(contactForm);
     const name = String(formData.get('name') || '').trim();
@@ -103,38 +132,33 @@ if (contactForm && formFeedback) {
     const service = String(formData.get('service') || '').trim();
     const message = String(formData.get('message') || '').trim();
 
-    formFeedback.className = 'form-feedback';
     if (formSecondaryCta) {
       formSecondaryCta.hidden = true;
       formSecondaryCta.textContent = '';
     }
 
     if (name.length < 2) {
-      formFeedback.textContent = 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.';
-      formFeedback.classList.add('error');
+      setError(contactForm.name, 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.');
       return;
     }
 
     if (!email.includes('@') || !email.includes('.')) {
-      formFeedback.textContent = 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.';
-      formFeedback.classList.add('error');
+      setError(contactForm.email, 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.');
       return;
     }
 
     if (!service) {
-      formFeedback.textContent = 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.';
-      formFeedback.classList.add('error');
+      setError(contactForm.service, 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.');
       return;
     }
 
     if (message.length < 15) {
-      formFeedback.textContent = 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.';
-      formFeedback.classList.add('error');
+      setError(contactForm.message, 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.');
       return;
     }
 
     formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
-    formFeedback.classList.add('success');
+    formFeedback.className = 'form-feedback success';
     if (formSecondaryCta) {
       formSecondaryCta.innerHTML = 'خطوة إضافية سريعة: تابعنا على المنصات أو أرسل ملفاتك المرجعية إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
       formSecondaryCta.hidden = false;
