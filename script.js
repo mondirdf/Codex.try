@@ -8,6 +8,8 @@ const filterButtons = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
 const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
@@ -93,7 +95,26 @@ if (filterButtons.length) {
   });
 }
 
+if (messageInput && messageCounter) {
+  const updateCounter = () => {
+    const length = messageInput.value.length;
+    messageCounter.textContent = `${length} / 15`;
+    messageCounter.classList.toggle('error', length < 15 && length > 0);
+  };
+
+  messageInput.addEventListener('input', updateCounter);
+  // Initialize on load
+  updateCounter();
+}
+
 if (contactForm && formFeedback) {
+  contactForm.addEventListener('input', () => {
+    if (formFeedback.textContent && formFeedback.classList.contains('error')) {
+      formFeedback.textContent = '';
+      formFeedback.className = 'form-feedback';
+    }
+  });
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 

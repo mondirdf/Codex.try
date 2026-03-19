@@ -1,2 +1,3 @@
-# Palette Journal
-
+## 2025-01-24 - Monochromatic Error States & Real-time Validation
+**Learning:** In a monochromatic design system (using shades of gray/black), standard red error indicators can feel jarring. Using a dark gray (`#4a4a4a`) for validation errors maintains aesthetic cohesion while still providing clear feedback through state changes (e.g., appearing/disappearing) and ARIA attributes. Real-time character counters are essential for fields with arbitrary minimum length requirements (like a 15-char message) to prevent "blind" submission failures.
+**Action:** Always provide real-time feedback for length-constrained fields and prefer using existing design system tokens for error states to maintain visual harmony.
