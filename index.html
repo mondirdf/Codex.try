@@ -69,10 +69,10 @@
           <p>إعادة تصميم هوية علامة قهوة مختصة مع نظام تعبئة وتغليف كامل.</p>
 
           <div class="swatches" aria-label="لوحة الألوان">
-            <span style="--swatch:#1f1838"></span>
-            <span style="--swatch:#5d4b8b"></span>
-            <span style="--swatch:#b8a4ff"></span>
-            <span style="--swatch:#f6f2ff"></span>
+            <span role="img" aria-label="كحلي داكن" style="--swatch:#1f1838"></span>
+            <span role="img" aria-label="بنفسجي" style="--swatch:#5d4b8b"></span>
+            <span role="img" aria-label="لافندر" style="--swatch:#b8a4ff"></span>
+            <span role="img" aria-label="أرجواني فاتح جداً" style="--swatch:#f6f2ff"></span>
           </div>
 
           <ul class="project-meta">
@@ -229,14 +229,14 @@
         </div>
 
         <form class="contact-form reveal" id="contactForm" novalidate>
-          <label for="name">الاسم</label>
-          <input id="name" type="text" name="name" minlength="2" required />
+          <label for="name">الاسم <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="name" type="text" name="name" minlength="2" required aria-required="true" />
 
-          <label for="email">البريد الإلكتروني</label>
-          <input id="email" type="email" name="email" required />
+          <label for="email">البريد الإلكتروني <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="email" type="email" name="email" required aria-required="true" />
 
-          <label for="service">نوع الخدمة</label>
-          <select id="service" name="service" required>
+          <label for="service">نوع الخدمة <span class="required-mark" aria-hidden="true">*</span></label>
+          <select id="service" name="service" required aria-required="true">
             <option value="">اختر خدمة</option>
             <option>هوية بصرية</option>
             <option>تصميم سوشال ميديا</option>
@@ -245,7 +245,7 @@
             <option>أخرى</option>
           </select>
 
-          <label for="message">نبذة عن المشروع</label>
+          <label for="message">نبذة عن المشروع <span class="required-mark" aria-hidden="true">*</span></label>
           <textarea
             id="message"
             name="message"
@@ -253,7 +253,10 @@
             minlength="15"
             placeholder="اذكر هدف المشروع، الجمهور المستهدف، والنتيجة التي تتوقعها باختصار."
             required
+            aria-required="true"
+            aria-describedby="messageCounter"
           ></textarea>
+          <p id="messageCounter" class="char-counter" aria-live="polite">0 / 15 حرفاً على الأقل</p>
 
           <button class="btn primary" type="submit">إرسال الطلب</button>
           <p class="trust-note">🔒 بياناتك سرية ولن تُشارك مع أي طرف ثالث.</p>

@@ -11,6 +11,24 @@ const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
+const messageField = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
+let messageMinLength = 15;
+
+if (messageField && messageCounter) {
+  messageMinLength = parseInt(messageField.getAttribute('minlength') || '15', 10);
+
+  messageField.addEventListener('input', () => {
+    const currentLength = messageField.value.length;
+    messageCounter.textContent = `${currentLength} / ${messageMinLength} حرفاً على الأقل`;
+
+    if (currentLength >= messageMinLength) {
+      messageCounter.classList.add('valid');
+    } else {
+      messageCounter.classList.remove('valid');
+    }
+  });
+}
 
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
@@ -140,6 +158,10 @@ if (contactForm && formFeedback) {
       formSecondaryCta.hidden = false;
     }
     contactForm.reset();
+    if (messageCounter) {
+      messageCounter.textContent = `0 / ${messageMinLength} حرفاً على الأقل`;
+      messageCounter.classList.remove('valid');
+    }
   });
 }
 
