@@ -494,6 +494,23 @@ h2 {
   color: var(--accent);
 }
 
+.required-mark {
+  color: var(--danger);
+  margin-inline-start: 4px;
+}
+
+.char-counter {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: -0.6rem;
+  margin-bottom: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.char-counter.valid {
+  color: var(--accent);
+}
+
 .trust-note {
   margin: 0.7rem 0 0;
   color: var(--muted);
