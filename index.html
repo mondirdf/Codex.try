@@ -245,9 +245,13 @@
             <option>أخرى</option>
           </select>
 
-          <label for="message">نبذة عن المشروع</label>
+          <label for="message">
+            نبذة عن المشروع
+            <span id="messageCounter" class="char-counter" aria-live="polite" dir="ltr">0 / 15</span>
+          </label>
           <textarea
             id="message"
+            aria-describedby="messageCounter"
             name="message"
             rows="4"
             minlength="15"

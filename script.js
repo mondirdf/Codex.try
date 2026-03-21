@@ -10,6 +10,7 @@ const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
+const messageCounter = document.getElementById('messageCounter');
 const revealItems = document.querySelectorAll('.reveal');
 
 if (navToggle && navLinks) {
@@ -94,6 +95,32 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  const inputs = contactForm.querySelectorAll('input, select, textarea');
+  const messageInput = contactForm.querySelector('#message');
+
+  const updateCounter = () => {
+    if (messageInput && messageCounter) {
+      const length = messageInput.value.length;
+      messageCounter.textContent = `${length} / 15`;
+      messageCounter.style.color = length < 15 ? 'var(--danger)' : 'var(--muted)';
+    }
+  };
+
+  const clearErrors = () => {
+    formFeedback.textContent = '';
+    formFeedback.className = 'form-feedback';
+    inputs.forEach((input) => {
+      input.removeAttribute('aria-invalid');
+    });
+  };
+
+  inputs.forEach((input) => {
+    input.addEventListener('input', () => {
+      clearErrors();
+      if (input === messageInput) updateCounter();
+    });
+  });
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -103,33 +130,36 @@ if (contactForm && formFeedback) {
     const service = String(formData.get('service') || '').trim();
     const message = String(formData.get('message') || '').trim();
 
-    formFeedback.className = 'form-feedback';
+    clearErrors();
     if (formSecondaryCta) {
       formSecondaryCta.hidden = true;
       formSecondaryCta.textContent = '';
     }
 
-    if (name.length < 2) {
-      formFeedback.textContent = 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.';
+    const setError = (input, msg) => {
+      formFeedback.textContent = msg;
       formFeedback.classList.add('error');
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+    };
+
+    if (name.length < 2) {
+      setError(contactForm.querySelector('#name'), 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.');
       return;
     }
 
     if (!email.includes('@') || !email.includes('.')) {
-      formFeedback.textContent = 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.';
-      formFeedback.classList.add('error');
+      setError(contactForm.querySelector('#email'), 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.');
       return;
     }
 
     if (!service) {
-      formFeedback.textContent = 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.';
-      formFeedback.classList.add('error');
+      setError(contactForm.querySelector('#service'), 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.');
       return;
     }
 
     if (message.length < 15) {
-      formFeedback.textContent = 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.';
-      formFeedback.classList.add('error');
+      setError(messageInput, 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.');
       return;
     }
 
