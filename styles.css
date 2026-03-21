@@ -457,6 +457,13 @@ h2 {
   margin-bottom: 0.25rem;
 }
 
+.char-counter {
+  float: left;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
