@@ -457,6 +457,10 @@ h2 {
   margin-bottom: 0.25rem;
 }
 
+#messageCounter {
+  user-select: none;
+}
+
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
