@@ -8,6 +8,8 @@ const filterButtons = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
 const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
@@ -93,6 +95,14 @@ if (filterButtons.length) {
   });
 }
 
+if (messageInput && messageCounter) {
+  messageInput.addEventListener('input', () => {
+    const length = messageInput.value.length;
+    messageCounter.textContent = `${length} / 15`;
+    messageCounter.style.color = length < 15 ? 'var(--danger)' : 'inherit';
+  });
+}
+
 if (contactForm && formFeedback) {
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -102,44 +112,64 @@ if (contactForm && formFeedback) {
     const email = String(formData.get('email') || '').trim();
     const service = String(formData.get('service') || '').trim();
     const message = String(formData.get('message') || '').trim();
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
 
-    formFeedback.className = 'form-feedback';
-    if (formSecondaryCta) {
-      formSecondaryCta.hidden = true;
-      formSecondaryCta.textContent = '';
-    }
+    const resetValidation = () => {
+      formFeedback.className = 'form-feedback';
+      formFeedback.textContent = '';
+      if (formSecondaryCta) {
+        formSecondaryCta.hidden = true;
+        formSecondaryCta.textContent = '';
+      }
+      contactForm.querySelectorAll('input, select, textarea').forEach((input) => {
+        input.setAttribute('aria-invalid', 'false');
+        input.removeAttribute('aria-describedby');
+      });
+    };
+
+    resetValidation();
+
+    const setError = (input, msg) => {
+      formFeedback.textContent = msg;
+      formFeedback.classList.add('error');
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', 'formFeedback');
+      input.focus();
+    };
 
     if (name.length < 2) {
-      formFeedback.textContent = 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.';
-      formFeedback.classList.add('error');
-      return;
+      return setError(contactForm.querySelector('#name'), 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.');
     }
 
     if (!email.includes('@') || !email.includes('.')) {
-      formFeedback.textContent = 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.';
-      formFeedback.classList.add('error');
-      return;
+      return setError(contactForm.querySelector('#email'), 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.');
     }
 
     if (!service) {
-      formFeedback.textContent = 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.';
-      formFeedback.classList.add('error');
-      return;
+      return setError(contactForm.querySelector('#service'), 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.');
     }
 
     if (message.length < 15) {
-      formFeedback.textContent = 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.';
-      formFeedback.classList.add('error');
-      return;
+      return setError(contactForm.querySelector('#message'), 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.');
     }
 
-    formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
-    formFeedback.classList.add('success');
-    if (formSecondaryCta) {
-      formSecondaryCta.innerHTML = 'خطوة إضافية سريعة: تابعنا على المنصات أو أرسل ملفاتك المرجعية إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
-      formSecondaryCta.hidden = false;
-    }
-    contactForm.reset();
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'جاري الإرسال...';
+
+    setTimeout(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+
+      formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
+      formFeedback.classList.add('success');
+      if (formSecondaryCta) {
+        formSecondaryCta.innerHTML = 'خطوة إضافية سريعة: تابعنا على المنصات أو أرسل ملفاتك المرجعية إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
+        formSecondaryCta.hidden = false;
+      }
+      contactForm.reset();
+      if (messageCounter) messageCounter.textContent = '0 / 15';
+    }, 1200);
   });
 }
 
