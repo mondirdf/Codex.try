@@ -10,6 +10,8 @@ const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
 const revealItems = document.querySelectorAll('.reveal');
 
 if (navToggle && navLinks) {
@@ -21,142 +23,87 @@ if (navToggle && navLinks) {
     document.body.classList.toggle('nav-open', isOpen);
     document.body.style.overflow = isOpen ? 'hidden' : '';
   };
-
   const closeNavMenu = () => setMenuState(false);
-
-  setMenuState(false);
-
-  navToggle.addEventListener('click', () => {
-    const isOpen = !navLinks.classList.contains('open');
-    setMenuState(isOpen);
-  });
-
+  navToggle.addEventListener('click', () => setMenuState(!navLinks.classList.contains('open')));
   navBackdrop?.addEventListener('click', closeNavMenu);
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closeNavMenu();
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) {
-      closeNavMenu();
-    }
-  });
-
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeNavMenu);
-  });
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && closeNavMenu());
+  window.addEventListener('resize', () => window.innerWidth > 900 && closeNavMenu());
+  navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNavMenu));
 }
 
 if (shuffleBtn && projectsGrid) {
   shuffleBtn.addEventListener('click', () => {
-    const visibleCards = Array.from(projectsGrid.children).filter(
-      (card) => !card.hidden,
-    );
-
-    visibleCards
-      .sort(() => Math.random() - 0.5)
-      .forEach((card) => projectsGrid.appendChild(card));
-
-    if (projectsStatus) {
-      projectsStatus.textContent = `تم ترتيب ${visibleCards.length} مشاريع بشكل عشوائي.`;
-    }
+    const cards = Array.from(projectsGrid.children).filter((c) => !c.hidden);
+    cards.sort(() => Math.random() - 0.5).forEach((c) => projectsGrid.appendChild(c));
+    if (projectsStatus) projectsStatus.textContent = `تم ترتيب ${cards.length} مشاريع بشكل عشوائي.`;
   });
 }
 
 if (filterButtons.length) {
-  filterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
-
-      filterButtons.forEach((btn) => {
-        btn.classList.remove('active');
-        btn.setAttribute('aria-pressed', 'false');
-      });
-      button.classList.add('active');
-      button.setAttribute('aria-pressed', 'true');
-
-      projectCards.forEach((card) => {
-        const category = card.dataset.category;
-        const shouldShow = filter === 'all' || category === filter;
-        card.hidden = !shouldShow;
-      });
-
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      projectCards.forEach((c) => (c.hidden = btn.dataset.filter !== 'all' && c.dataset.category !== btn.dataset.filter));
       if (projectsStatus) {
-        const visibleCount = Array.from(projectCards).filter((card) => !card.hidden).length;
-        const filterLabel = button.textContent ? button.textContent.trim() : '';
-        projectsStatus.textContent = `تم عرض ${visibleCount} مشاريع ضمن فلتر ${filterLabel}.`;
+        const count = Array.from(projectCards).filter((c) => !c.hidden).length;
+        projectsStatus.textContent = `تم عرض ${count} مشاريع ضمن فلتر ${btn.textContent.trim()}.`;
       }
     });
   });
 }
 
+if (messageInput && messageCounter) {
+  messageInput.addEventListener('input', () => { messageCounter.textContent = `${messageInput.value.length} / 15`; });
+}
+
 if (contactForm && formFeedback) {
-  contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+  const inputs = contactForm.querySelectorAll('input, select, textarea');
+  const setError = (input, msg) => {
+    formFeedback.textContent = msg;
+    formFeedback.className = 'form-feedback error';
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', 'formFeedback');
+    input.focus();
+  };
 
-    const formData = new FormData(contactForm);
-    const name = String(formData.get('name') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const service = String(formData.get('service') || '').trim();
-    const message = String(formData.get('message') || '').trim();
+  inputs.forEach((input) => {
+    input.addEventListener('input', () => {
+      if (input.getAttribute('aria-invalid') === 'true') {
+        input.removeAttribute('aria-invalid');
+        formFeedback.textContent = '';
+      }
+    });
+  });
 
-    formFeedback.className = 'form-feedback';
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(contactForm);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const service = String(data.get('service') || '').trim();
+    const msg = String(data.get('message') || '').trim();
+
+    if (name.length < 2) return setError(contactForm.name, 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.');
+    if (!email.includes('@') || !email.includes('.')) return setError(contactForm.email, 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا.');
+    if (!service) return setError(contactForm.service, 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.');
+    if (msg.length < 15) return setError(contactForm.message, 'حقل نبذة المشروع: أضف تفاصيل أكثر بحد أدنى 15 حرفًا.');
+
+    formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح.`;
+    formFeedback.className = 'form-feedback success';
     if (formSecondaryCta) {
-      formSecondaryCta.hidden = true;
-      formSecondaryCta.textContent = '';
-    }
-
-    if (name.length < 2) {
-      formFeedback.textContent = 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.';
-      formFeedback.classList.add('error');
-      return;
-    }
-
-    if (!email.includes('@') || !email.includes('.')) {
-      formFeedback.textContent = 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.';
-      formFeedback.classList.add('error');
-      return;
-    }
-
-    if (!service) {
-      formFeedback.textContent = 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.';
-      formFeedback.classList.add('error');
-      return;
-    }
-
-    if (message.length < 15) {
-      formFeedback.textContent = 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.';
-      formFeedback.classList.add('error');
-      return;
-    }
-
-    formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
-    formFeedback.classList.add('success');
-    if (formSecondaryCta) {
-      formSecondaryCta.innerHTML = 'خطوة إضافية سريعة: تابعنا على المنصات أو أرسل ملفاتك المرجعية إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
+      formSecondaryCta.innerHTML = 'خطوة إضافية: تابعنا على المنصات أو أرسل ملفاتك إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
       formSecondaryCta.hidden = false;
     }
     contactForm.reset();
+    if (messageCounter) messageCounter.textContent = '0 / 15';
   });
 }
 
 if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15 },
-  );
-
-  revealItems.forEach((item) => revealObserver.observe(item));
+  const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('show'); obs.unobserve(e.target); } }), { threshold: 0.15 });
+  revealItems.forEach((item) => obs.observe(item));
 } else {
   revealItems.forEach((item) => item.classList.add('show'));
 }
