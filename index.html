@@ -245,7 +245,10 @@
             <option>أخرى</option>
           </select>
 
-          <label for="message">نبذة عن المشروع</label>
+          <label for="message">
+            نبذة عن المشروع
+            <small id="messageCounter" aria-live="polite" dir="ltr">0 / 15</small>
+          </label>
           <textarea
             id="message"
             name="message"
@@ -253,9 +256,10 @@
             minlength="15"
             placeholder="اذكر هدف المشروع، الجمهور المستهدف، والنتيجة التي تتوقعها باختصار."
             required
+            aria-describedby="messageCounter"
           ></textarea>
 
-          <button class="btn primary" type="submit">إرسال الطلب</button>
+          <button class="btn primary" type="submit" id="submitBtn">إرسال الطلب</button>
           <p class="trust-note">🔒 بياناتك سرية ولن تُشارك مع أي طرف ثالث.</p>
           <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
           <p class="form-secondary-cta" id="formSecondaryCta" hidden></p>
