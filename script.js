@@ -8,6 +8,8 @@ const filterButtons = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
 const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
+const messageField = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
@@ -15,7 +17,11 @@ const revealItems = document.querySelectorAll('.reveal');
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
     navLinks.classList.toggle('open', isOpen);
-    navLinks.setAttribute('aria-hidden', String(!isOpen));
+    if (window.innerWidth <= 900) {
+      navLinks.setAttribute('aria-hidden', String(!isOpen));
+    } else {
+      navLinks.removeAttribute('aria-hidden');
+    }
     navBackdrop?.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('nav-open', isOpen);
@@ -133,13 +139,35 @@ if (contactForm && formFeedback) {
       return;
     }
 
-    formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
-    formFeedback.classList.add('success');
-    if (formSecondaryCta) {
-      formSecondaryCta.innerHTML = 'خطوة إضافية سريعة: تابعنا على المنصات أو أرسل ملفاتك المرجعية إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
-      formSecondaryCta.hidden = false;
-    }
-    contactForm.reset();
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'جاري الإرسال...';
+
+    setTimeout(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+
+      formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
+      formFeedback.classList.add('success');
+      if (formSecondaryCta) {
+        formSecondaryCta.innerHTML = 'خطوة إضافية سريعة: تابعنا على المنصات أو أرسل ملفاتك المرجعية إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
+        formSecondaryCta.hidden = false;
+      }
+      contactForm.reset();
+      if (messageCounter) {
+        messageCounter.textContent = '0 / 15';
+        messageCounter.style.color = 'var(--danger)';
+      }
+    }, 1000);
+  });
+}
+
+if (messageField && messageCounter) {
+  messageField.addEventListener('input', () => {
+    const length = messageField.value.trim().length;
+    messageCounter.textContent = `${length} / 15`;
+    messageCounter.style.color = length < 15 ? 'var(--danger)' : 'var(--accent)';
   });
 }
 
