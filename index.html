@@ -69,10 +69,10 @@
           <p>إعادة تصميم هوية علامة قهوة مختصة مع نظام تعبئة وتغليف كامل.</p>
 
           <div class="swatches" aria-label="لوحة الألوان">
-            <span style="--swatch:#1f1838"></span>
-            <span style="--swatch:#5d4b8b"></span>
-            <span style="--swatch:#b8a4ff"></span>
-            <span style="--swatch:#f6f2ff"></span>
+            <span style="--swatch:#1f1838" role="img" aria-label="بنفسجي داكن"></span>
+            <span style="--swatch:#5d4b8b" role="img" aria-label="بنفسجي متوسط"></span>
+            <span style="--swatch:#b8a4ff" role="img" aria-label="بنفسجي فاتح"></span>
+            <span style="--swatch:#f6f2ff" role="img" aria-label="بنفسجي فاتح جداً"></span>
           </div>
 
           <ul class="project-meta">
@@ -245,7 +245,10 @@
             <option>أخرى</option>
           </select>
 
-          <label for="message">نبذة عن المشروع</label>
+          <label for="message">
+            <span>نبذة عن المشروع</span>
+            <small id="messageCounter" dir="ltr" aria-live="polite">0 / 15</small>
+          </label>
           <textarea
             id="message"
             name="message"
