@@ -130,6 +130,9 @@ if (contactForm && formFeedback) {
     if (message.length < 15) {
       formFeedback.textContent = 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.';
       formFeedback.classList.add('error');
+      const messageInput = contactForm.querySelector('#message');
+      messageInput.setAttribute('aria-invalid', 'true');
+      messageInput.focus();
       return;
     }
 
@@ -140,7 +143,27 @@ if (contactForm && formFeedback) {
       formSecondaryCta.hidden = false;
     }
     contactForm.reset();
+    const messageCounter = document.getElementById('messageCounter');
+    if (messageCounter) {
+      messageCounter.textContent = '0 / 15';
+      messageCounter.classList.add('error');
+    }
   });
+
+  const messageInput = contactForm.querySelector('#message');
+  const messageCounter = document.getElementById('messageCounter');
+  if (messageInput && messageCounter) {
+    messageInput.addEventListener('input', () => {
+      const len = messageInput.value.length;
+      messageCounter.textContent = `${len} / 15`;
+      messageCounter.classList.toggle('error', len < 15);
+      if (messageInput.getAttribute('aria-invalid') === 'true') {
+        messageInput.removeAttribute('aria-invalid');
+        formFeedback.textContent = '';
+        formFeedback.classList.remove('error');
+      }
+    });
+  }
 }
 
 if ('IntersectionObserver' in window) {
