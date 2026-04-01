@@ -10,6 +10,8 @@ const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
 const revealItems = document.querySelectorAll('.reveal');
 
 if (navToggle && navLinks) {
@@ -91,6 +93,17 @@ if (filterButtons.length) {
       }
     });
   });
+}
+
+if (messageInput && messageCounter) {
+  const updateCounter = () => {
+    const length = messageInput.value.length;
+    const max = messageInput.maxLength > 0 ? messageInput.maxLength : 500;
+    messageCounter.textContent = `${length} / ${max}`;
+    messageCounter.style.color = length >= 15 ? 'var(--accent)' : 'var(--muted)';
+  };
+  messageInput.addEventListener('input', updateCounter);
+  contactForm?.addEventListener('reset', () => setTimeout(updateCounter, 0));
 }
 
 if (contactForm && formFeedback) {
