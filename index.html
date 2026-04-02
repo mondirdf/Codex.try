@@ -229,14 +229,14 @@
         </div>
 
         <form class="contact-form reveal" id="contactForm" novalidate>
-          <label for="name">الاسم</label>
-          <input id="name" type="text" name="name" minlength="2" required />
+          <label for="name"><span>الاسم <span class="required-mark" aria-hidden="true">*</span></span></label>
+          <input id="name" type="text" name="name" minlength="2" required aria-required="true" />
 
-          <label for="email">البريد الإلكتروني</label>
-          <input id="email" type="email" name="email" required />
+          <label for="email"><span>البريد الإلكتروني <span class="required-mark" aria-hidden="true">*</span></span></label>
+          <input id="email" type="email" name="email" required aria-required="true" />
 
-          <label for="service">نوع الخدمة</label>
-          <select id="service" name="service" required>
+          <label for="service"><span>نوع الخدمة <span class="required-mark" aria-hidden="true">*</span></span></label>
+          <select id="service" name="service" required aria-required="true">
             <option value="">اختر خدمة</option>
             <option>هوية بصرية</option>
             <option>تصميم سوشال ميديا</option>
@@ -245,14 +245,19 @@
             <option>أخرى</option>
           </select>
 
-          <label for="message">نبذة عن المشروع</label>
+          <label for="message">
+            <span>نبذة عن المشروع <span class="required-mark" aria-hidden="true">*</span></span>
+            <small id="messageCounter" dir="ltr" aria-live="polite">0 / 500</small>
+          </label>
           <textarea
             id="message"
             name="message"
             rows="4"
             minlength="15"
+            maxlength="500"
             placeholder="اذكر هدف المشروع، الجمهور المستهدف، والنتيجة التي تتوقعها باختصار."
             required
+            aria-required="true"
           ></textarea>
 
           <button class="btn primary" type="submit">إرسال الطلب</button>
