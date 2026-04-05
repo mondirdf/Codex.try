@@ -94,6 +94,12 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  const msgInput = document.getElementById('message');
+  const msgCounter = document.getElementById('messageCounter');
+  const updateCounter = () => msgCounter && (msgCounter.textContent = `${msgInput.value.length} / ${msgInput.maxLength}`);
+  msgInput?.addEventListener('input', updateCounter);
+  contactForm.addEventListener('reset', () => setTimeout(updateCounter, 0));
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
