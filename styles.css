@@ -452,9 +452,17 @@ h2 {
 }
 
 .contact-form label {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
   font-weight: 700;
   margin-bottom: 0.25rem;
+}
+
+.contact-form label small {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .contact-form input,
