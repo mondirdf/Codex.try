@@ -8,6 +8,8 @@ const filterButtons = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
 const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
@@ -94,6 +96,17 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  const updateCounter = () => {
+    if (messageInput && messageCounter) {
+      const count = messageInput.value.length;
+      const max = messageInput.maxLength || 500;
+      messageCounter.textContent = `${count} / ${max}`;
+    }
+  };
+
+  messageInput?.addEventListener('input', updateCounter);
+  contactForm.addEventListener('reset', () => setTimeout(updateCounter, 0));
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
