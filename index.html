@@ -229,13 +229,13 @@
         </div>
 
         <form class="contact-form reveal" id="contactForm" novalidate>
-          <label for="name">الاسم</label>
+          <label for="name">الاسم <span class="required-marker" aria-hidden="true">*</span></label>
           <input id="name" type="text" name="name" minlength="2" required />
 
-          <label for="email">البريد الإلكتروني</label>
+          <label for="email">البريد الإلكتروني <span class="required-marker" aria-hidden="true">*</span></label>
           <input id="email" type="email" name="email" required />
 
-          <label for="service">نوع الخدمة</label>
+          <label for="service">نوع الخدمة <span class="required-marker" aria-hidden="true">*</span></label>
           <select id="service" name="service" required>
             <option value="">اختر خدمة</option>
             <option>هوية بصرية</option>
@@ -245,12 +245,16 @@
             <option>أخرى</option>
           </select>
 
-          <label for="message">نبذة عن المشروع</label>
+          <label for="message" class="label-with-counter">
+            <span>نبذة عن المشروع <span class="required-marker" aria-hidden="true">*</span></span>
+            <small id="messageCounter" class="character-counter" dir="ltr" aria-live="polite">0 / 500</small>
+          </label>
           <textarea
             id="message"
             name="message"
             rows="4"
             minlength="15"
+            maxlength="500"
             placeholder="اذكر هدف المشروع، الجمهور المستهدف، والنتيجة التي تتوقعها باختصار."
             required
           ></textarea>
