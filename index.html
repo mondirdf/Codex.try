@@ -245,13 +245,18 @@
             <option>أخرى</option>
           </select>
 
-          <label for="message">نبذة عن المشروع</label>
+          <label for="message" style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span>نبذة عن المشروع</span>
+            <small id="messageCounter" dir="ltr" style="font-size: 0.85em; opacity: 0.8;"></small>
+          </label>
           <textarea
             id="message"
             name="message"
             rows="4"
             minlength="15"
+            maxlength="500"
             placeholder="اذكر هدف المشروع، الجمهور المستهدف، والنتيجة التي تتوقعها باختصار."
+            aria-describedby="messageCounter"
             required
           ></textarea>
 
