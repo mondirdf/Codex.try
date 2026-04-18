@@ -141,6 +141,22 @@ if (contactForm && formFeedback) {
     }
     contactForm.reset();
   });
+
+  const messageInput = document.getElementById('message');
+  const messageCounter = document.getElementById('messageCounter');
+
+  if (messageInput && messageCounter) {
+    const updateCounter = () => {
+      const currentLength = messageInput.value.length;
+      const maxLength = messageInput.maxLength || 500;
+      messageCounter.textContent = `${currentLength} / ${maxLength}`;
+    };
+
+    messageInput.addEventListener('input', updateCounter);
+    contactForm.addEventListener('reset', () => {
+      setTimeout(updateCounter, 0);
+    });
+  }
 }
 
 if ('IntersectionObserver' in window) {
