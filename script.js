@@ -10,12 +10,21 @@ const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
 const revealItems = document.querySelectorAll('.reveal');
 
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
+    const isMobile = window.innerWidth <= 900;
     navLinks.classList.toggle('open', isOpen);
-    navLinks.setAttribute('aria-hidden', String(!isOpen));
+
+    if (isMobile && !isOpen) {
+      navLinks.setAttribute('aria-hidden', 'true');
+    } else {
+      navLinks.removeAttribute('aria-hidden');
+    }
+
     navBackdrop?.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('nav-open', isOpen);
@@ -24,7 +33,10 @@ if (navToggle && navLinks) {
 
   const closeNavMenu = () => setMenuState(false);
 
-  setMenuState(false);
+  // Initial state check
+  if (window.innerWidth <= 900) {
+    navLinks.setAttribute('aria-hidden', 'true');
+  }
 
   navToggle.addEventListener('click', () => {
     const isOpen = !navLinks.classList.contains('open');
@@ -42,6 +54,8 @@ if (navToggle && navLinks) {
   window.addEventListener('resize', () => {
     if (window.innerWidth > 900) {
       closeNavMenu();
+    } else if (!navLinks.classList.contains('open')) {
+      navLinks.setAttribute('aria-hidden', 'true');
     }
   });
 
@@ -94,6 +108,19 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  if (messageInput && messageCounter) {
+    const updateCounter = () => {
+      const current = messageInput.value.length;
+      const max = messageInput.maxLength || 500;
+      messageCounter.textContent = `${current} / ${max}`;
+    };
+
+    messageInput.addEventListener('input', updateCounter);
+    contactForm.addEventListener('reset', () => {
+      setTimeout(updateCounter, 0);
+    });
+  }
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
