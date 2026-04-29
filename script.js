@@ -94,6 +94,25 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  const messageInput = document.getElementById('message');
+  const messageCounter = document.getElementById('messageCounter');
+
+  if (messageInput && messageCounter) {
+    const updateCounter = () => {
+      const currentLength = messageInput.value.length;
+      const maxLength = messageInput.maxLength || 500;
+      messageCounter.textContent = `${currentLength} / ${maxLength}`;
+    };
+
+    messageInput.addEventListener('input', updateCounter);
+
+    contactForm.addEventListener('reset', () => {
+      setTimeout(updateCounter, 0);
+    });
+
+    updateCounter();
+  }
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
