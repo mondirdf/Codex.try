@@ -15,7 +15,11 @@ const revealItems = document.querySelectorAll('.reveal');
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
     navLinks.classList.toggle('open', isOpen);
-    navLinks.setAttribute('aria-hidden', String(!isOpen));
+    if (window.innerWidth <= 900) {
+      navLinks.setAttribute('aria-hidden', String(!isOpen));
+    } else {
+      navLinks.removeAttribute('aria-hidden');
+    }
     navBackdrop?.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('nav-open', isOpen);
@@ -24,7 +28,11 @@ if (navToggle && navLinks) {
 
   const closeNavMenu = () => setMenuState(false);
 
-  setMenuState(false);
+  if (window.innerWidth > 900) {
+    navLinks.removeAttribute('aria-hidden');
+  } else {
+    navLinks.setAttribute('aria-hidden', 'true');
+  }
 
   navToggle.addEventListener('click', () => {
     const isOpen = !navLinks.classList.contains('open');
@@ -42,6 +50,9 @@ if (navToggle && navLinks) {
   window.addEventListener('resize', () => {
     if (window.innerWidth > 900) {
       closeNavMenu();
+      navLinks.removeAttribute('aria-hidden');
+    } else if (!navLinks.classList.contains('open')) {
+      navLinks.setAttribute('aria-hidden', 'true');
     }
   });
 
@@ -94,6 +105,26 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  const messageInput = document.getElementById('message');
+  const messageCounter = document.getElementById('messageCounter');
+
+  const updateCounter = () => {
+    if (messageInput && messageCounter) {
+      const count = messageInput.value.length;
+      const max = messageInput.maxLength || 500;
+      messageCounter.textContent = `${count} / ${max}`;
+    }
+  };
+
+  if (messageInput) {
+    messageInput.addEventListener('input', updateCounter);
+    updateCounter();
+  }
+
+  contactForm.addEventListener('reset', () => {
+    setTimeout(updateCounter, 0);
+  });
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
