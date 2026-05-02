@@ -10,7 +10,20 @@ const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
 const revealItems = document.querySelectorAll('.reveal');
+
+const updateCounter = () => {
+  if (messageInput && messageCounter) {
+    messageCounter.textContent = `${messageInput.value.length} / ${messageInput.maxLength || 500}`;
+  }
+};
+
+if (messageInput) {
+  messageInput.addEventListener('input', updateCounter);
+  updateCounter();
+}
 
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
@@ -94,8 +107,25 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  const resetValidation = () => {
+    formFeedback.textContent = '';
+    formFeedback.className = 'form-feedback';
+    Array.from(contactForm.elements).forEach((el) => el.removeAttribute('aria-invalid'));
+  };
+
+  const setError = (el, message) => {
+    formFeedback.textContent = message;
+    formFeedback.classList.add('error');
+    el.setAttribute('aria-invalid', 'true');
+    el.focus();
+  };
+
+  contactForm.addEventListener('input', resetValidation);
+  contactForm.addEventListener('reset', () => setTimeout(updateCounter, 0));
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
+    resetValidation();
 
     const formData = new FormData(contactForm);
     const name = String(formData.get('name') || '').trim();
@@ -103,33 +133,28 @@ if (contactForm && formFeedback) {
     const service = String(formData.get('service') || '').trim();
     const message = String(formData.get('message') || '').trim();
 
-    formFeedback.className = 'form-feedback';
     if (formSecondaryCta) {
       formSecondaryCta.hidden = true;
       formSecondaryCta.textContent = '';
     }
 
     if (name.length < 2) {
-      formFeedback.textContent = 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.';
-      formFeedback.classList.add('error');
+      setError(contactForm.elements.name, 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.');
       return;
     }
 
     if (!email.includes('@') || !email.includes('.')) {
-      formFeedback.textContent = 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.';
-      formFeedback.classList.add('error');
+      setError(contactForm.elements.email, 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.');
       return;
     }
 
     if (!service) {
-      formFeedback.textContent = 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.';
-      formFeedback.classList.add('error');
+      setError(contactForm.elements.service, 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.');
       return;
     }
 
     if (message.length < 15) {
-      formFeedback.textContent = 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.';
-      formFeedback.classList.add('error');
+      setError(contactForm.elements.message, 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.');
       return;
     }
 
@@ -140,6 +165,7 @@ if (contactForm && formFeedback) {
       formSecondaryCta.hidden = false;
     }
     contactForm.reset();
+    updateCounter();
   });
 }
 

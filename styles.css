@@ -457,6 +457,19 @@ h2 {
   margin-bottom: 0.25rem;
 }
 
+.required-marker {
+  color: var(--danger);
+  margin-inline-start: 2px;
+}
+
+.char-counter {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: left;
+  margin-bottom: 0.25rem;
+}
+
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
