@@ -14,8 +14,13 @@ const revealItems = document.querySelectorAll('.reveal');
 
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
+    const isMobile = window.innerWidth <= 900;
     navLinks.classList.toggle('open', isOpen);
-    navLinks.setAttribute('aria-hidden', String(!isOpen));
+    if (isMobile) {
+      navLinks.setAttribute('aria-hidden', String(!isOpen));
+    } else {
+      navLinks.removeAttribute('aria-hidden');
+    }
     navBackdrop?.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('nav-open', isOpen);
@@ -24,7 +29,9 @@ if (navToggle && navLinks) {
 
   const closeNavMenu = () => setMenuState(false);
 
-  setMenuState(false);
+  if (window.innerWidth <= 900) {
+    setMenuState(false);
+  }
 
   navToggle.addEventListener('click', () => {
     const isOpen = !navLinks.classList.contains('open');
@@ -41,7 +48,12 @@ if (navToggle && navLinks) {
 
   window.addEventListener('resize', () => {
     if (window.innerWidth > 900) {
-      closeNavMenu();
+      navLinks.classList.remove('open');
+      navLinks.removeAttribute('aria-hidden');
+      navBackdrop?.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('nav-open');
+      document.body.style.overflow = '';
     }
   });
 
@@ -94,6 +106,26 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  const messageInput = document.getElementById('message');
+  const messageCounter = document.getElementById('messageCounter');
+
+  const updateCounter = () => {
+    if (messageInput && messageCounter) {
+      const currentLength = messageInput.value.length;
+      const maxLength = messageInput.maxLength > 0 ? messageInput.maxLength : 500;
+      messageCounter.textContent = `${currentLength} / ${maxLength}`;
+    }
+  };
+
+  if (messageInput && messageCounter) {
+    messageInput.addEventListener('input', updateCounter);
+    updateCounter();
+
+    contactForm.addEventListener('reset', () => {
+      setTimeout(updateCounter, 0);
+    });
+  }
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -140,6 +172,7 @@ if (contactForm && formFeedback) {
       formSecondaryCta.hidden = false;
     }
     contactForm.reset();
+    updateCounter();
   });
 }
 
