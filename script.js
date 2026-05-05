@@ -15,7 +15,11 @@ const revealItems = document.querySelectorAll('.reveal');
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
     navLinks.classList.toggle('open', isOpen);
-    navLinks.setAttribute('aria-hidden', String(!isOpen));
+    if (window.innerWidth <= 900) {
+      navLinks.setAttribute('aria-hidden', String(!isOpen));
+    } else {
+      navLinks.removeAttribute('aria-hidden');
+    }
     navBackdrop?.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('nav-open', isOpen);
@@ -42,6 +46,9 @@ if (navToggle && navLinks) {
   window.addEventListener('resize', () => {
     if (window.innerWidth > 900) {
       closeNavMenu();
+      navLinks.removeAttribute('aria-hidden');
+    } else if (!navLinks.classList.contains('open')) {
+      navLinks.setAttribute('aria-hidden', 'true');
     }
   });
 
@@ -91,6 +98,24 @@ if (filterButtons.length) {
       }
     });
   });
+}
+
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
+
+if (messageInput && messageCounter) {
+  const updateCounter = () => {
+    const currentLength = messageInput.value.length;
+    const maxLength = messageInput.maxLength || 500;
+    messageCounter.textContent = `${currentLength} / ${maxLength}`;
+  };
+
+  messageInput.addEventListener('input', updateCounter);
+  contactForm?.addEventListener('reset', () => {
+    setTimeout(updateCounter, 0);
+  });
+
+  updateCounter();
 }
 
 if (contactForm && formFeedback) {
