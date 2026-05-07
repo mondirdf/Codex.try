@@ -15,7 +15,11 @@ const revealItems = document.querySelectorAll('.reveal');
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
     navLinks.classList.toggle('open', isOpen);
-    navLinks.setAttribute('aria-hidden', String(!isOpen));
+    if (window.innerWidth > 900) {
+      navLinks.removeAttribute('aria-hidden');
+    } else {
+      navLinks.setAttribute('aria-hidden', String(!isOpen));
+    }
     navBackdrop?.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('nav-open', isOpen);
@@ -39,10 +43,17 @@ if (navToggle && navLinks) {
     }
   });
 
+  let lastWidth = window.innerWidth;
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) {
-      closeNavMenu();
+    const currentWidth = window.innerWidth;
+    if ((currentWidth > 900 && lastWidth <= 900) || (currentWidth <= 900 && lastWidth > 900)) {
+      if (currentWidth > 900) {
+        closeNavMenu();
+      } else {
+        setMenuState(navLinks.classList.contains('open'));
+      }
     }
+    lastWidth = currentWidth;
   });
 
   navLinks.querySelectorAll('a').forEach((link) => {
