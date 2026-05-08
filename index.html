@@ -246,10 +246,13 @@
           </select>
 
           <label for="message">نبذة عن المشروع</label>
+          <span id="messageCounter" class="char-counter" dir="ltr">0 / 500</span>
           <textarea
             id="message"
             name="message"
             rows="4"
+            maxlength="500"
+            aria-describedby="messageCounter"
             minlength="15"
             placeholder="اذكر هدف المشروع، الجمهور المستهدف، والنتيجة التي تتوقعها باختصار."
             required
