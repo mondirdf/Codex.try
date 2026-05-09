@@ -11,6 +11,16 @@ const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
+const messageCounter = document.getElementById('messageCounter');
+const messageInput = document.getElementById('message');
+
+const updateCounter = () => {
+  if (messageCounter && messageInput) {
+    const currentLength = messageInput.value.length;
+    const maxLength = messageInput.maxLength > 0 ? messageInput.maxLength : 500;
+    messageCounter.textContent = `${currentLength} / ${maxLength}`;
+  }
+};
 
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
@@ -94,6 +104,25 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  const resetValidation = () => {
+    formFeedback.textContent = '';
+    formFeedback.className = 'form-feedback';
+  };
+
+  ['name', 'email', 'service', 'message'].forEach((id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.addEventListener('input', resetValidation);
+      if (element.tagName === 'SELECT') {
+        element.addEventListener('change', resetValidation);
+      }
+    }
+  });
+
+  if (messageInput) {
+    messageInput.addEventListener('input', updateCounter);
+  }
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -103,7 +132,7 @@ if (contactForm && formFeedback) {
     const service = String(formData.get('service') || '').trim();
     const message = String(formData.get('message') || '').trim();
 
-    formFeedback.className = 'form-feedback';
+    resetValidation();
     if (formSecondaryCta) {
       formSecondaryCta.hidden = true;
       formSecondaryCta.textContent = '';
@@ -140,6 +169,7 @@ if (contactForm && formFeedback) {
       formSecondaryCta.hidden = false;
     }
     contactForm.reset();
+    updateCounter();
   });
 }
 
@@ -160,3 +190,5 @@ if ('IntersectionObserver' in window) {
 } else {
   revealItems.forEach((item) => item.classList.add('show'));
 }
+
+updateCounter();
