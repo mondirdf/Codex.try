@@ -615,3 +615,16 @@ h2 {
     flex-wrap: wrap;
   }
 }
+
+.required-marker {
+  color: #d93025;
+  margin-inline-start: 2px;
+}
+
+.char-counter {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+  display: block;
+  text-align: left;
+}
