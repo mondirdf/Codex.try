@@ -457,6 +457,23 @@ h2 {
   margin-bottom: 0.25rem;
 }
 
+.required-marker {
+  color: #d93025;
+  margin-inline-start: 2px;
+}
+
+.label-with-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.char-counter {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
@@ -468,6 +485,11 @@ h2 {
   color: #141414;
   margin-bottom: 0.9rem;
   font: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.contact-form [aria-invalid="true"] {
+  border-color: #d93025;
 }
 
 .contact-form input:focus,
