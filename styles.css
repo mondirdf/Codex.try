@@ -615,3 +615,11 @@ h2 {
     flex-wrap: wrap;
   }
 }
+
+.char-counter {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  display: block;
+  text-align: left;
+}
