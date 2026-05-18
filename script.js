@@ -11,6 +11,26 @@ const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
+const messageArea = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
+
+const updateCounter = () => {
+  if (!messageArea || !messageCounter) return;
+  const currentLength = messageArea.value.length;
+  const maxLength = messageArea.maxLength || 500;
+  messageCounter.textContent = `${currentLength} / ${maxLength}`;
+};
+
+if (messageArea && messageCounter) {
+  messageArea.addEventListener('input', updateCounter);
+  updateCounter();
+}
+
+if (contactForm) {
+  contactForm.addEventListener('reset', () => {
+    setTimeout(updateCounter, 0);
+  });
+}
 
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
