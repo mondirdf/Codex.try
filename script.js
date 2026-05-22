@@ -12,6 +12,17 @@ const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
 
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
+
+const updateCounter = () => {
+  if (messageInput && messageCounter) {
+    const currentLength = messageInput.value.length;
+    const maxLength = messageInput.maxLength || 500;
+    messageCounter.textContent = `${currentLength} / ${maxLength}`;
+  }
+};
+
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
     navLinks.classList.toggle('open', isOpen);
@@ -94,6 +105,15 @@ if (filterButtons.length) {
 }
 
 if (contactForm && formFeedback) {
+  if (messageInput) {
+    messageInput.addEventListener('input', updateCounter);
+    updateCounter(); // Initialize on load
+  }
+
+  contactForm.addEventListener('reset', () => {
+    setTimeout(updateCounter, 0);
+  });
+
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
