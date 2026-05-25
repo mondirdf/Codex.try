@@ -12,14 +12,45 @@ const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
 
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
+
+const updateCounter = () => {
+  if (messageInput && messageCounter) {
+    const currentLength = messageInput.value.length;
+    const maxLength = messageInput.maxLength || 500;
+    messageCounter.textContent = `${currentLength} / ${maxLength}`;
+  }
+};
+
+if (messageInput) {
+  messageInput.addEventListener('input', updateCounter);
+  updateCounter();
+}
+
+if (contactForm) {
+  contactForm.addEventListener('reset', () => {
+    setTimeout(updateCounter, 0);
+  });
+}
+
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
+    const isLargeScreen = window.innerWidth > 900;
     navLinks.classList.toggle('open', isOpen);
-    navLinks.setAttribute('aria-hidden', String(!isOpen));
+
+    if (isLargeScreen) {
+      navLinks.removeAttribute('aria-hidden');
+    } else {
+      navLinks.setAttribute('aria-hidden', String(!isOpen));
+    }
+
     navBackdrop?.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
-    document.body.classList.toggle('nav-open', isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+
+    const shouldLockScroll = !isLargeScreen && isOpen;
+    document.body.classList.toggle('nav-open', shouldLockScroll);
+    document.body.style.overflow = shouldLockScroll ? 'hidden' : '';
   };
 
   const closeNavMenu = () => setMenuState(false);
@@ -39,10 +70,13 @@ if (navToggle && navLinks) {
     }
   });
 
+  let lastWidth = window.innerWidth;
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) {
+    const width = window.innerWidth;
+    if (width > 900 && lastWidth <= 900) {
       closeNavMenu();
     }
+    lastWidth = width;
   });
 
   navLinks.querySelectorAll('a').forEach((link) => {
@@ -140,6 +174,7 @@ if (contactForm && formFeedback) {
       formSecondaryCta.hidden = false;
     }
     contactForm.reset();
+    updateCounter();
   });
 }
 
