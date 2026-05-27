@@ -8,6 +8,8 @@ const filterButtons = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
 const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
+const messageArea = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
@@ -93,6 +95,19 @@ if (filterButtons.length) {
   });
 }
 
+const updateCounter = () => {
+  if (messageArea && messageCounter) {
+    messageCounter.textContent = `${messageArea.value.length} / ${messageArea.maxLength || 500}`;
+  }
+};
+
+if (messageArea) {
+  messageArea.addEventListener('input', updateCounter);
+  updateCounter();
+}
+
+contactForm?.addEventListener('reset', () => setTimeout(updateCounter, 0));
+
 if (contactForm && formFeedback) {
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -140,6 +155,7 @@ if (contactForm && formFeedback) {
       formSecondaryCta.hidden = false;
     }
     contactForm.reset();
+    updateCounter();
   });
 }
 
