@@ -451,10 +451,21 @@ h2 {
   padding: 1.2rem;
 }
 
-.contact-form label {
-  display: block;
-  font-weight: 700;
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 0.25rem;
+}
+
+.contact-form label {
+  font-weight: 700;
+}
+
+.char-counter {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
 }
 
 .contact-form input,
