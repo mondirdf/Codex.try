@@ -486,6 +486,11 @@ h2 {
   margin: 0.5rem 0 0;
 }
 
+.required-marker {
+  color: #d93025;
+  margin-inline-start: 2px;
+}
+
 .form-feedback.error {
   color: var(--danger);
 }
