@@ -11,6 +11,8 @@ const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
+const msgArea = document.getElementById('message');
+const msgCount = document.getElementById('msgCount');
 
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
@@ -39,10 +41,13 @@ if (navToggle && navLinks) {
     }
   });
 
+  let lw = window.innerWidth;
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) {
+    if (window.innerWidth > 900 && lw <= 900) {
       closeNavMenu();
+      navLinks.removeAttribute('aria-hidden');
     }
+    lw = window.innerWidth;
   });
 
   navLinks.querySelectorAll('a').forEach((link) => {
@@ -93,53 +98,33 @@ if (filterButtons.length) {
   });
 }
 
+const upCnt = () => {
+  if (msgArea && msgCount) msgCount.textContent = `${msgArea.value.length}/500`;
+};
+if (msgArea) {
+  msgArea.addEventListener('input', upCnt);
+  upCnt();
+}
 if (contactForm && formFeedback) {
-  contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const formData = new FormData(contactForm);
-    const name = String(formData.get('name') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const service = String(formData.get('service') || '').trim();
-    const message = String(formData.get('message') || '').trim();
-
+  contactForm.addEventListener('reset', () => setTimeout(upCnt, 0));
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(contactForm);
+    const n = String(fd.get('name') || '').trim();
+    const m = String(fd.get('message') || '').trim();
     formFeedback.className = 'form-feedback';
-    if (formSecondaryCta) {
-      formSecondaryCta.hidden = true;
-      formSecondaryCta.textContent = '';
-    }
-
-    if (name.length < 2) {
-      formFeedback.textContent = 'حقل الاسم: اكتب اسمك الحقيقي بحيث لا يقل عن حرفين.';
+    formFeedback.setAttribute('aria-live', 'assertive');
+    if (n.length < 2 || m.length < 15) {
+      formFeedback.textContent = 'يرجى إكمال الحقول بشكل صحيح.';
       formFeedback.classList.add('error');
       return;
     }
-
-    if (!email.includes('@') || !email.includes('.')) {
-      formFeedback.textContent = 'حقل البريد الإلكتروني: أدخل بريدًا صالحًا مثل name@example.com.';
-      formFeedback.classList.add('error');
-      return;
-    }
-
-    if (!service) {
-      formFeedback.textContent = 'حقل نوع الخدمة: اختر الخدمة الأقرب لاحتياج مشروعك.';
-      formFeedback.classList.add('error');
-      return;
-    }
-
-    if (message.length < 15) {
-      formFeedback.textContent = 'حقل نبذة المشروع: أضف تفاصيل أكثر (الهدف، الجمهور، والمدة) بحد أدنى 15 حرفًا.';
-      formFeedback.classList.add('error');
-      return;
-    }
-
-    formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
-    formFeedback.classList.add('success');
-    if (formSecondaryCta) {
-      formSecondaryCta.innerHTML = 'خطوة إضافية سريعة: تابعنا على المنصات أو أرسل ملفاتك المرجعية إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
-      formSecondaryCta.hidden = false;
-    }
+    const msg = `شكرًا ${n}، تم استلام طلبك بنجاح.`;
     contactForm.reset();
+    formFeedback.textContent = msg;
+    formFeedback.classList.add('success');
+    formFeedback.setAttribute('aria-live', 'polite');
+    if (formSecondaryCta) formSecondaryCta.hidden = false;
   });
 }
 

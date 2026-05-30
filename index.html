@@ -69,10 +69,10 @@
           <p>إعادة تصميم هوية علامة قهوة مختصة مع نظام تعبئة وتغليف كامل.</p>
 
           <div class="swatches" aria-label="لوحة الألوان">
-            <span style="--swatch:#1f1838"></span>
-            <span style="--swatch:#5d4b8b"></span>
-            <span style="--swatch:#b8a4ff"></span>
-            <span style="--swatch:#f6f2ff"></span>
+            <span style="--swatch:#1f1838" role="img" aria-label="لون #1f1838"></span>
+            <span style="--swatch:#5d4b8b" role="img" aria-label="لون #5d4b8b"></span>
+            <span style="--swatch:#b8a4ff" role="img" aria-label="لون #b8a4ff"></span>
+            <span style="--swatch:#f6f2ff" role="img" aria-label="لون #f6f2ff"></span>
           </div>
 
           <ul class="project-meta">
@@ -229,13 +229,13 @@
         </div>
 
         <form class="contact-form reveal" id="contactForm" novalidate>
-          <label for="name">الاسم</label>
+          <label for="name">الاسم <span class="required-marker" aria-hidden="true">*</span></label>
           <input id="name" type="text" name="name" minlength="2" required />
 
-          <label for="email">البريد الإلكتروني</label>
+          <label for="email">البريد الإلكتروني <span class="required-marker" aria-hidden="true">*</span></label>
           <input id="email" type="email" name="email" required />
 
-          <label for="service">نوع الخدمة</label>
+          <label for="service">نوع الخدمة <span class="required-marker" aria-hidden="true">*</span></label>
           <select id="service" name="service" required>
             <option value="">اختر خدمة</option>
             <option>هوية بصرية</option>
@@ -245,13 +245,18 @@
             <option>أخرى</option>
           </select>
 
-          <label for="message">نبذة عن المشروع</label>
+          <div style="display:flex;justify-content:space-between">
+            <label for="message">نبذة المشروع <span class="required-marker" aria-hidden="true">*</span></label>
+            <span id="msgCount" style="font-size:0.8rem;color:var(--muted)" dir="ltr">0/500</span>
+          </div>
           <textarea
             id="message"
             name="message"
             rows="4"
             minlength="15"
-            placeholder="اذكر هدف المشروع، الجمهور المستهدف، والنتيجة التي تتوقعها باختصار."
+            maxlength="500"
+            aria-describedby="msgCount"
+            placeholder="اذكر هدف المشروع، الجمهور والنتيجة المتوقعة."
             required
           ></textarea>
 
