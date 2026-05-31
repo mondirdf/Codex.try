@@ -133,14 +133,33 @@ if (contactForm && formFeedback) {
       return;
     }
 
-    formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
+    const successMsg = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
+    contactForm.reset();
+    formFeedback.textContent = successMsg;
     formFeedback.classList.add('success');
     if (formSecondaryCta) {
       formSecondaryCta.innerHTML = 'خطوة إضافية سريعة: تابعنا على المنصات أو أرسل ملفاتك المرجعية إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
       formSecondaryCta.hidden = false;
     }
-    contactForm.reset();
   });
+}
+
+const messageInput = document.getElementById('message');
+const messageCounter = document.getElementById('messageCounter');
+
+if (messageInput && messageCounter) {
+  const updateCounter = () => {
+    const currentLength = messageInput.value.length;
+    const maxLength = messageInput.maxLength || 500;
+    messageCounter.textContent = `${currentLength} / ${maxLength}`;
+  };
+
+  messageInput.addEventListener('input', updateCounter);
+  contactForm?.addEventListener('reset', () => {
+    setTimeout(updateCounter, 0);
+  });
+
+  updateCounter();
 }
 
 if ('IntersectionObserver' in window) {
