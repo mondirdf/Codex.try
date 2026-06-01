@@ -457,6 +457,17 @@ h2 {
   margin-bottom: 0.25rem;
 }
 
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.character-counter {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
