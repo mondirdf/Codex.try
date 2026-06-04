@@ -1,4 +1,5 @@
 document.documentElement.classList.add('js');
+const BREAKPOINT = 900;
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navMenu');
 const navBackdrop = document.getElementById('navBackdrop');
@@ -14,8 +15,15 @@ const revealItems = document.querySelectorAll('.reveal');
 
 if (navToggle && navLinks) {
   const setMenuState = (isOpen) => {
+    const isMobile = window.innerWidth <= BREAKPOINT;
     navLinks.classList.toggle('open', isOpen);
-    navLinks.setAttribute('aria-hidden', String(!isOpen));
+
+    if (isMobile) {
+      navLinks.setAttribute('aria-hidden', String(!isOpen));
+    } else {
+      navLinks.removeAttribute('aria-hidden');
+    }
+
     navBackdrop?.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('nav-open', isOpen);
@@ -39,10 +47,15 @@ if (navToggle && navLinks) {
     }
   });
 
+  let lastWidth = window.innerWidth;
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) {
+    const currentWidth = window.innerWidth;
+    if (currentWidth > BREAKPOINT && lastWidth <= BREAKPOINT) {
       closeNavMenu();
+    } else if (currentWidth <= BREAKPOINT && lastWidth > BREAKPOINT) {
+      setMenuState(false);
     }
+    lastWidth = currentWidth;
   });
 
   navLinks.querySelectorAll('a').forEach((link) => {
