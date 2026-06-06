@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -105,10 +106,19 @@ body::before {
   padding: 5rem 0;
 }
 
-.site-header {
+.nav-container-outer {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.site-hero-bg {
   background: radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.92), transparent 32%),
     radial-gradient(circle at 85% 20%, rgba(239, 239, 239, 0.78), transparent 42%);
-  padding-bottom: 3rem;
+  padding: 2rem 0 3rem;
 }
 
 
@@ -150,11 +160,28 @@ body::before {
   color: var(--muted);
   text-decoration: none;
   font-weight: 700;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  inset-inline: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
 }
 
 .nav-links a:hover,
-.nav-links a:focus-visible {
-  color: #000;
+.nav-links a:focus-visible,
+.nav-links a.active {
+  color: var(--accent);
+}
+
+.nav-links a.active::after {
+  transform: scaleX(1);
 }
 
 .nav-toggle {
@@ -212,6 +239,7 @@ body::before {
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: 1.5rem;
+  padding-top: 3rem;
 }
 
 .eyebrow,

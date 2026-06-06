@@ -157,6 +157,21 @@ if ('IntersectionObserver' in window) {
   );
 
   revealItems.forEach((item) => revealObserver.observe(item));
+
+  // Scrollspy logic
+  const navMenuLinks = document.querySelectorAll('.nav-links a');
+  const scrollSpyObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navMenuLinks.forEach(link => {
+          const isActive = link.getAttribute('href') === '#' + entry.target.id;
+          link.classList.toggle('active', isActive);
+          isActive ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current');
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('section[id]').forEach(section => scrollSpyObserver.observe(section));
 } else {
   revealItems.forEach((item) => item.classList.add('show'));
 }
