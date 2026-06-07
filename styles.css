@@ -451,6 +451,18 @@ h2 {
   padding: 1.2rem;
 }
 
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.character-counter {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
 .contact-form label {
   display: block;
   font-weight: 700;
