@@ -93,6 +93,21 @@ if (filterButtons.length) {
   });
 }
 
+const messageInput = document.getElementById('message');
+const charCount = document.getElementById('charCount');
+
+function updateCounter() {
+  if (messageInput && charCount) {
+    const length = messageInput.value.length;
+    charCount.textContent = `${length} / 500`;
+  }
+}
+
+if (messageInput) {
+  messageInput.addEventListener('input', updateCounter);
+  updateCounter();
+}
+
 if (contactForm && formFeedback) {
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -103,6 +118,7 @@ if (contactForm && formFeedback) {
     const service = String(formData.get('service') || '').trim();
     const message = String(formData.get('message') || '').trim();
 
+    formFeedback.textContent = '';
     formFeedback.className = 'form-feedback';
     if (formSecondaryCta) {
       formSecondaryCta.hidden = true;
@@ -133,13 +149,23 @@ if (contactForm && formFeedback) {
       return;
     }
 
+    contactForm.reset();
     formFeedback.textContent = `شكرًا ${name}، تم استلام طلبك بنجاح وسيتم التواصل معك خلال 24 ساعة.`;
     formFeedback.classList.add('success');
     if (formSecondaryCta) {
       formSecondaryCta.innerHTML = 'خطوة إضافية سريعة: تابعنا على المنصات أو أرسل ملفاتك المرجعية إلى <a href="mailto:hello@lianstudio.com">hello@lianstudio.com</a>.';
       formSecondaryCta.hidden = false;
     }
-    contactForm.reset();
+  });
+
+  contactForm.addEventListener('reset', () => {
+    formFeedback.textContent = '';
+    formFeedback.className = 'form-feedback';
+    if (formSecondaryCta) {
+      formSecondaryCta.hidden = true;
+      formSecondaryCta.textContent = '';
+    }
+    setTimeout(updateCounter, 0);
   });
 }
 
