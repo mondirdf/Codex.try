@@ -160,3 +160,21 @@ if ('IntersectionObserver' in window) {
 } else {
   revealItems.forEach((item) => item.classList.add('show'));
 }
+
+const messageInput = document.getElementById('message');
+const charCounter = document.getElementById('charCount');
+
+if (messageInput && charCounter) {
+  const updateCounter = () => {
+    const currentLength = messageInput.value.length;
+    const maxLength = messageInput.maxLength || 500;
+    charCounter.textContent = `${currentLength} / ${maxLength}`;
+  };
+
+  messageInput.addEventListener('input', updateCounter);
+  contactForm?.addEventListener('reset', () => {
+    setTimeout(updateCounter, 0);
+  });
+
+  updateCounter();
+}
