@@ -8,6 +8,8 @@ const filterButtons = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
 const projectsStatus = document.getElementById('projectsStatus');
 const contactForm = document.getElementById('contactForm');
+const messageInput = document.getElementById('message');
+const charCounter = document.getElementById('charCounter');
 const formFeedback = document.getElementById('formFeedback');
 const formSecondaryCta = document.getElementById('formSecondaryCta');
 const revealItems = document.querySelectorAll('.reveal');
@@ -90,6 +92,25 @@ if (filterButtons.length) {
         projectsStatus.textContent = `تم عرض ${visibleCount} مشاريع ضمن فلتر ${filterLabel}.`;
       }
     });
+  });
+}
+
+const updateCounter = () => {
+  if (messageInput && charCounter) {
+    const currentLength = messageInput.value.length;
+    const maxLength = messageInput.maxLength || 500;
+    charCounter.textContent = `${currentLength} / ${maxLength}`;
+  }
+};
+
+if (messageInput && charCounter) {
+  messageInput.addEventListener('input', updateCounter);
+  updateCounter();
+}
+
+if (contactForm) {
+  contactForm.addEventListener('reset', () => {
+    setTimeout(updateCounter, 0);
   });
 }
 
