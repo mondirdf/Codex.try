@@ -245,7 +245,10 @@
             <option>أخرى</option>
           </select>
 
-          <label for="message">نبذة عن المشروع</label>
+          <div class="label-row">
+            <label for="message">نبذة عن المشروع</label>
+            <span id="charCount" class="char-count" aria-live="polite">0 / 15</span>
+          </div>
           <textarea
             id="message"
             name="message"
@@ -253,6 +256,7 @@
             minlength="15"
             placeholder="اذكر هدف المشروع، الجمهور المستهدف، والنتيجة التي تتوقعها باختصار."
             required
+            aria-describedby="charCount"
           ></textarea>
 
           <button class="btn primary" type="submit">إرسال الطلب</button>
